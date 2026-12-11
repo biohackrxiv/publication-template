@@ -190,6 +190,32 @@ Figures can be scaled by adding the width or height to the Markdown like this:
 ![Caption for BioHackrXiv logo figure](./biohackrxiv.png){ width=50px }
 ```
 
+## Full-width tables and figures
+
+Tables and figures normally stay within the text column. A large table or
+figure can also use the left margin, and so span the whole page width, by
+putting it between two LaTeX blocks that begin and end the `fullwidth`
+environment:
+
+````markdown
+```{=latex}
+\begin{fullwidth}
+```
+
+Table: A wide table.
+
+| Header 1 | Header 2 |
+| -------- | -------- |
+| item 1 | item 2 |
+
+```{=latex}
+\end{fullwidth}
+```
+````
+
+Figures are wrapped in the same way. Columns of a wide table get relative
+widths from the dashes in the separator line (`| ---- | -------- |`).
+
 # Other main section on your manuscript level 1
 
 Lists can be added with:
